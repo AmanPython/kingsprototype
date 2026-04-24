@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://bp88ryvsbjmfa"]
+
+[ext_resource type="PackedScene" uid="uid://c53egeub12wlt" path="res://Assets/Arrow_Mesh.glb" id="1_265pn"]
+[ext_resource type="Script" uid="uid://to2yaqcihtcx" path="res://arrow.gd" id="1_a8t2u"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a8t2u"]
+radius = 0.0154297
+height = 0.481251
+
+[node name="Area3D" type="Area3D"]
+script = ExtResource("1_a8t2u")
+
+[node name="Arrow_Mesh" parent="." instance=ExtResource("1_265pn")]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_a8t2u")
+
+[node name="DestroyTimer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true

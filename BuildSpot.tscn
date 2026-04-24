@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://dbs4sx7y0euo7"]
+
+[ext_resource type="Script" uid="uid://cs3ie4ygwn2h" path="res://build_spot.gd" id="1_4yie0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_45n4m"]
+
+[node name="BuildSpot" type="Area3D"]
+script = ExtResource("1_4yie0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_45n4m")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]

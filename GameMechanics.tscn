@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3 uid="uid://duk6021vokifi"]
+
+[ext_resource type="Script" uid="uid://ecpf3wpqinpc" path="res://game_mechanics.gd" id="1_inmqw"]
+[ext_resource type="PackedScene" uid="uid://dny46tbt4u2fo" path="res://Enemy.tscn" id="2_a1qki"]
+[ext_resource type="PackedScene" uid="uid://0rkx3a3mnkom" path="res://Player.tscn" id="3_3dkey"]
+[ext_resource type="PackedScene" uid="uid://ctn3to65p4rye" path="res://Tower.tscn" id="4_usc80"]
+
+[sub_resource type="Curve3D" id="Curve3D_ubgu2"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -21.7733, 0, -11.8543, -3.1256, -8.39233e-05, 1.2046, 3.1256, 8.39233e-05, -1.2046, -10.1157, 7.15256e-05, -9.3965, -3.56622, -5.05447e-05, -1.69961, 3.56622, 5.05447e-05, 1.69961, 1.85811, -5.05447e-05, -11.7708, -0.313984, -5.05447e-05, -3.46658, 0.313984, 5.05447e-05, 3.46658, 8.98113, -5.05447e-05, -3.06493, 2.13253, -5.05447e-05, -2.55764, -2.13253, 5.05447e-05, 2.55764, 5.31677, 0, 6.23277, 5.89756, 0, 0.0510588, -5.89756, 0, -0.0510588, -2.20125, -5.05447e-05, 11.1811, 0, 0, 0, 0, 0, 0, -8.78814, -5.05447e-05, 4.36446),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 7
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_inmqw")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="."]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGMesh3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.12994, 0, -0.78408)
+size = Vector3(45.4603, 1, 32.1719)
+
+[node name="Path3D" type="Path3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.306366, 0.595661, -1.17441)
+curve = SubResource("Curve3D_ubgu2")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="Path3D"]
+transform = Transform3D(-0.206298, -5.87441e-06, -0.978486, -2.27373e-13, 1, -6.00354e-06, 0.978486, -1.23853e-06, -0.206298, -21.7733, 0, -11.8543)
+
+[node name="Node3D" parent="Path3D/PathFollow3D" instance=ExtResource("2_a1qki")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.566682, -0.398077, 0.721392, -0.034852, 0.863178, 0.503695, -0.823199, -0.310577, 0.475274, 11.4968, 9.17712, 4.95445)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Camera3D"]
+
+[node name="CharacterBody3D" parent="." instance=ExtResource("3_3dkey")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.44942, 0)
+
+[node name="Node3D" parent="." instance=ExtResource("4_usc80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.83488)
+
+[node name="Node3D2" parent="." instance=ExtResource("4_usc80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.92788, 0, -1.80227)
+
+[node name="Node3D3" parent="." instance=ExtResource("4_usc80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.536863, 0, 6.42114)

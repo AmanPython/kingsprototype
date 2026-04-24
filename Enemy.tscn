@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://dny46tbt4u2fo"]
+
+[ext_resource type="Script" uid="uid://bnaxj0lm8gwsk" path="res://enemy.gd" id="1_tt7e2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gqquq"]
+radius = 0.316677
+height = 1.60199
+
+[node name="Enemy" type="CharacterBody3D"]
+script = ExtResource("1_tt7e2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." groups=["enemy"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.786038, 0)
+shape = SubResource("CapsuleShape3D_gqquq")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="."]
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGMesh3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.789081, 0)
+radius = 0.343262
+height = 1.64587

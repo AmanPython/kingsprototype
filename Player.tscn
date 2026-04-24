@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://0rkx3a3mnkom"]
+
+[ext_resource type="Script" uid="uid://c5dvslsepq0bs" path="res://player.gd" id="1_xhfnw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0rwas"]
+height = 2.20779
+
+[node name="CharacterBody3D" type="CharacterBody3D" groups=["player"]]
+script = ExtResource("1_xhfnw")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.903787, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.858339, 0)
+shape = SubResource("CapsuleShape3D_0rwas")
