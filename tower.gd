@@ -11,6 +11,7 @@ var current_target: Node3D = null
 @onready var detection_zone = $DetectionZone
 
 func _ready():
+	print("[Tower] _ready called. arrow_scene=", arrow_scene)
 	# Connect signals via code (Production standard)
 	detection_zone.body_entered.connect(_on_detection_zone_body_entered)
 	detection_zone.body_exited.connect(_on_detection_zone_body_exited)
@@ -42,6 +43,7 @@ func _update_target():
 
 func shoot():
 	if current_target == null or arrow_scene == null:
+		print("[Tower] shoot() aborted — current_target=", current_target, " arrow_scene=", arrow_scene)
 		return
 		
 	# 1. Instantiate the arrow
@@ -53,19 +55,26 @@ func shoot():
 	# 3. Set the arrow's starting position and rotation to match the Marker3D
 	arrow.global_transform = spawn_point.global_transform
 	
-	# 4. Point the arrow directly at the enemy's center (useful if your spawn point is high up)
-	# (Adding a small Y offset so it aims at the body, not the feet)
-	var aim_target = current_target.global_position + Vector3(0, 0.5, 0)
+	# 4. Point the arrow at the enemy's current position as the initial aim
+	var aim_target = current_target.global_position + Vector3(0, 0.786, 0)
 	arrow.look_at(aim_target, Vector3.UP)
+	
+	# 5. Tell the arrow who to chase — it will home in each frame
+	arrow.target = current_target
+	print("[Tower] Fired arrow | spawn=", spawn_point.global_position, " aim_target=", aim_target, " arrow_dir=-Z=", -arrow.global_transform.basis.z)
 
 func _on_fire_timer_timeout():
+	print("[Tower] Timer fired. current_target=", current_target)
 	if current_target != null:
 		shoot()
 
 func _on_detection_zone_body_entered(body):
+	print("[Tower] DetectionZone body_entered: ", body.name, " groups=", body.get_groups())
 	if body.is_in_group("enemy") and body not in enemies_in_range:
+		print("[Tower] Enemy added to range.")
 		enemies_in_range.append(body)
 
 func _on_detection_zone_body_exited(body):
+	print("[Tower] DetectionZone body_exited: ", body.name, " groups=", body.get_groups())
 	if body in enemies_in_range:
 		enemies_in_range.erase(body)

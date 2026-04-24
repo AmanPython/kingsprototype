@@ -1,12 +1,14 @@
-[gd_scene load_steps=3 format=3 uid="uid://ctn3to65p4rye"]
+[gd_scene load_steps=4 format=3 uid="uid://ctn3to65p4rye"]
 
 [ext_resource type="Script" uid="uid://bbh8algoyocas" path="res://tower.gd" id="1_arn3v"]
+[ext_resource type="PackedScene" uid="uid://bp88ryvsbjmfa" path="res://Arrow.tscn" id="2_arrow"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_jlq62"]
 radius = 8.0
 
 [node name="Node3D" type="Node3D"]
 script = ExtResource("1_arn3v")
+arrow_scene = ExtResource("2_arrow")
 
 [node name="CSGMesh3D" type="CSGMesh3D" parent="."]
 

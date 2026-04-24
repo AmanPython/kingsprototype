@@ -3,6 +3,9 @@ extends Area3D
 @export var speed: float = 15.0
 @export var damage: int = 10
 
+# Set by the Tower when firing — the arrow will home in on this node
+var target: Node3D = null
+
 func _ready():
 	# Connect the Area3D body_entered signal to detect hitting an enemy
 	body_entered.connect(_on_body_entered)
@@ -10,10 +13,19 @@ func _ready():
 	$DestroyTimer.timeout.connect(queue_free)
 
 func _physics_process(delta):
-	# Move the arrow forward (-Z axis in local space)
+	# Homing logic: if the target is still alive, steer toward it
+	if is_instance_valid(target):
+		# Aim at the enemy's chest (offset up slightly to hit the body, not the feet)
+		var aim_pos = target.global_position + Vector3(0, 0.786, 0)
+		var target_transform = global_transform.looking_at(aim_pos, Vector3.UP)
+		# Smoothly rotate toward the target each frame
+		global_transform = global_transform.interpolate_with(target_transform, 10.0 * delta)
+
+	# Always move forward along the arrow's local -Z axis
 	position += global_transform.basis.z * -speed * delta
 
 func _on_body_entered(body):
+	print("[Arrow] body_entered: ", body.name, " groups=", body.get_groups())
 	# Check if the thing we hit is in the "enemy" group
 	if body.is_in_group("enemy"):
 		if body.has_method("take_damage"):
