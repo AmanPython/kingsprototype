@@ -1,6 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://0rkx3a3mnkom"]
+[gd_scene load_steps=6 format=3 uid="uid://0rkx3a3mnkom"]
 
 [ext_resource type="Script" uid="uid://c5dvslsepq0bs" path="res://player.gd" id="1_xhfnw"]
+[ext_resource type="Script" uid="uid://btvifj5tag3v6" path="res://input_manager.gd" id="2_kne1u"]
+[ext_resource type="Script" uid="uid://qn0ywfvrr7hg" path="res://weapon_system.gd" id="3_e80uo"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0rwas"]
 height = 2.20779
@@ -8,7 +10,7 @@ height = 2.20779
 [sub_resource type="SphereShape3D" id="SphereShape3D_kne1u"]
 radius = 8.0
 
-[node name="CharacterBody3D" type="CharacterBody3D" groups=["player"]]
+[node name="Player" type="CharacterBody3D" groups=["player"]]
 script = ExtResource("1_xhfnw")
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="."]
@@ -21,10 +23,15 @@ shape = SubResource("CapsuleShape3D_0rwas")
 [node name="Marker3D" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.90507, 0)
 
-[node name="FireTimer" type="Timer" parent="."]
-autostart = true
-
 [node name="Area3D" type="Area3D" parent="."]
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D"]
 shape = SubResource("SphereShape3D_kne1u")
+
+[node name="InputManager" type="Node3D" parent="."]
+script = ExtResource("2_kne1u")
+
+[node name="WeaponSystem" type="Node" parent="." node_paths=PackedStringArray("detection_zone", "spawn_point")]
+script = ExtResource("3_e80uo")
+detection_zone = NodePath("../Area3D")
+spawn_point = NodePath("../Marker3D")

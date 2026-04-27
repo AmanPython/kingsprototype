@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://duk6021vokifi"]
+[gd_scene load_steps=8 format=3 uid="uid://duk6021vokifi"]
 
 [ext_resource type="Script" uid="uid://ecpf3wpqinpc" path="res://game_mechanics.gd" id="1_inmqw"]
 [ext_resource type="PackedScene" uid="uid://dny46tbt4u2fo" path="res://Enemy.tscn" id="2_a1qki"]
 [ext_resource type="PackedScene" uid="uid://0rkx3a3mnkom" path="res://Player.tscn" id="3_3dkey"]
 [ext_resource type="PackedScene" uid="uid://dbs4sx7y0euo7" path="res://BuildSpot.tscn" id="4_3dkey"]
 [ext_resource type="PackedScene" uid="uid://ctn3to65p4rye" path="res://Tower.tscn" id="5_tower"]
+[ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://addons/virtual_joystick/virtual_joystick_scene.tscn" id="6_5l5n7"]
 
 [sub_resource type="Curve3D" id="Curve3D_ubgu2"]
 _data = {
@@ -33,7 +34,7 @@ transform = Transform3D(-0.206296, -5.87441e-06, -0.978486, 4.54746e-13, 1, -6.0
 [node name="Node3D" parent="Path3D/PathFollow3D" instance=ExtResource("2_a1qki")]
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(0.566682, -0.398077, 0.721392, -0.034852, 0.863178, 0.503695, -0.823199, -0.310577, 0.475274, 11.4968, 9.17712, 4.95445)
+transform = Transform3D(0.566682, -0.398077, 0.721392, -0.034852, 0.863178, 0.503695, -0.823199, -0.310577, 0.475274, 11.4968, 7.91429, 4.95445)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Camera3D"]
 
@@ -47,3 +48,17 @@ tower_scene = ExtResource("5_tower")
 [node name="BuildSpot2" parent="." instance=ExtResource("4_3dkey")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.7117, 1.39355, 0)
 tower_scene = ExtResource("5_tower")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Virtual Joystick2" parent="CanvasLayer" instance=ExtResource("6_5l5n7")]
+anchors_preset = 15
+anchor_top = 0.0
+anchor_right = 1.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+joystick_mode = 1
+visibility_mode = 2

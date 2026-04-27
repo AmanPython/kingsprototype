@@ -23,9 +23,33 @@ To ensure decoupled and scalable code, we adhere to the following rules:
 * **Type:** `CharacterBody3D`
 * **Group:** `player`
 * **Workings:** 
-  * Handles top-down movement using `Input.get_vector` mapped to WASD/Arrow keys.
+  * Movement direction is supplied by the child `InputManager` node — keyboard/gamepad on PC, virtual joystick on mobile. No input code lives in `player.gd`.
+  * Auto-fires arrows via the child `WeaponSystem` node only while standing still (Archero-style).
   * Uses `move_and_slide()` with a built-in velocity.
   * The physical collision body is what triggers world events (like stepping on Build Spots).
+
+#### Required child nodes in `Player.tscn`
+
+| Node name | Type | Script | Purpose |
+|---|---|---|---|
+| `InputManager` | Node | `input_manager.gd` | Reads joystick / keyboard; exposes `movement_direction: Vector2` |
+| `WeaponSystem` | Node | `weapon_system.gd` | Auto-aims at closest enemy; fires when player is idle |
+
+#### Inspector wiring for `WeaponSystem`
+
+After adding the node, assign these two properties in the Inspector:
+* **`detection_zone`** → drag the existing `Area3D` child of Player
+* **`spawn_point`** → drag the existing `Marker3D` child of Player
+
+The old `FireTimer` node on the Player is no longer used and can be removed.
+
+#### Adding a Virtual Joystick (mobile builds)
+
+1. Open the **AssetLib** tab in Godot and search for **"Virtual Joystick"**.
+2. Install a highly-rated result (e.g. *Virtual Joystick* by MarcoFalke).
+3. Add the joystick `Control` node to a `CanvasLayer` in your main scene.
+4. Select the Player's `InputManager` node → in the Inspector, drag the joystick node into the **Joystick** slot.
+5. The keyboard fallback still works automatically for PC testing — no code changes needed.
 
 ### 👹 Enemy (`Enemy.tscn`)
 * **Type:** `CharacterBody3D`
