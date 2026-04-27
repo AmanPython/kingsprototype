@@ -1,9 +1,13 @@
 extends Area3D
 
-@export var speed: float = 15.0
+@export var speed: float = 15.0 # ← TWEAK THIS: increase to make the arrow reach the enemy faster
 @export var damage: int = 10
 
-# Set by the Tower when firing — the arrow will home in on this node
+# Set by ArrowShooter.shoot() — which group this arrow deals damage to.
+# Tower arrows use "enemy", King arrows use "player".
+@export var hit_group: String = "enemy"
+
+# Set by ArrowShooter.shoot() — the arrow will home in on this node
 var target: Node3D = null
 
 func _ready():
@@ -25,11 +29,11 @@ func _physics_process(delta):
 	position += global_transform.basis.z * -speed * delta
 
 func _on_body_entered(body):
-	print("[Arrow] body_entered: ", body.name, " groups=", body.get_groups())
-	# Check if the thing we hit is in the "enemy" group
-	if body.is_in_group("enemy"):
-		if body.has_method("take_damage"):
-			body.take_damage(damage) # Call your enemy's damage function
-		
-		# Optional: Spawn a hit particle effect here
-		queue_free() # Destroy the arrow
+	# Ignore anything that is NOT in our designated hit group.
+	# This means the arrow passes through the king, ground, walls, etc.
+	if not body.is_in_group(hit_group):
+		return
+	print("[Arrow] Hit target: ", body.name, " groups=", body.get_groups())
+	if body.has_method("take_damage"):
+		body.take_damage(damage)
+	queue_free() # Destroy the arrow

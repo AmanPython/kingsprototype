@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-@export var speed: float = 3.0
+@export var speed: float = 3.0 # ← TWEAK THIS: increase to make the enemy walk faster
 @export var max_health: int = 30
 var current_health: int
 

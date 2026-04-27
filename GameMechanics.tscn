@@ -28,7 +28,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.306366, 0.595661, -1.17441
 curve = SubResource("Curve3D_ubgu2")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D"]
-transform = Transform3D(-0.206297, -5.87441e-06, -0.978486, 4.54746e-13, 1, -6.00353e-06, 0.978486, -1.23852e-06, -0.206297, -21.7733, 0, -11.8543)
+transform = Transform3D(-0.206296, -5.87441e-06, -0.978486, 4.54746e-13, 1, -6.00353e-06, 0.978486, -1.23852e-06, -0.206296, -21.7733, 0, -11.8543)
 
 [node name="Node3D" parent="Path3D/PathFollow3D" instance=ExtResource("2_a1qki")]
 

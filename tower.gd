@@ -42,26 +42,9 @@ func _update_target():
 		current_target = null
 
 func shoot():
-	if current_target == null or arrow_scene == null:
-		print("[Tower] shoot() aborted — current_target=", current_target, " arrow_scene=", arrow_scene)
-		return
-		
-	# 1. Instantiate the arrow
-	var arrow = arrow_scene.instantiate()
-	
-	# 2. Add it to the main scene tree (NOT as a child of the tower, or it will spin with the tower)
-	get_tree().current_scene.add_child(arrow)
-	
-	# 3. Set the arrow's starting position and rotation to match the Marker3D
-	arrow.global_transform = spawn_point.global_transform
-	
-	# 4. Point the arrow at the enemy's current position as the initial aim
-	var aim_target = current_target.global_position + Vector3(0, 0.786, 0)
-	arrow.look_at(aim_target, Vector3.UP)
-	
-	# 5. Tell the arrow who to chase — it will home in each frame
-	arrow.target = current_target
-	print("[Tower] Fired arrow | spawn=", spawn_point.global_position, " aim_target=", aim_target, " arrow_dir=-Z=", -arrow.global_transform.basis.z)
+	# Delegate to the shared utility — hit_group "enemy" so these arrows damage enemies
+	ArrowShooter.shoot(get_tree(), spawn_point, current_target, arrow_scene, "enemy")
+	print("[Tower] Fired arrow at ", current_target)
 
 func _on_fire_timer_timeout():
 	print("[Tower] Timer fired. current_target=", current_target)
