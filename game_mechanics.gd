@@ -1,10 +1,19 @@
 extends Node3D
 
+@onready var camera: Camera3D = $Camera3D
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	get_viewport().size_changed.connect(_on_viewport_size_changed)
+	_on_viewport_size_changed()
 
+func _on_viewport_size_changed() -> void:
+	var size := get_viewport().get_visible_rect().size
+	if size.y > size.x:
+		# Portrait mode: keep width so the path stays fully in view horizontally
+		camera.keep_aspect = Camera3D.KEEP_WIDTH
+	else:
+		# Landscape mode: keep height (default Godot behaviour)
+		camera.keep_aspect = Camera3D.KEEP_HEIGHT
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
