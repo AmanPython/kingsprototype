@@ -1,7 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://ctn3to65p4rye"]
+[gd_scene load_steps=6 format=3 uid="uid://ctn3to65p4rye"]
 
 [ext_resource type="Script" uid="uid://bbh8algoyocas" path="res://tower.gd" id="1_arn3v"]
 [ext_resource type="PackedScene" uid="uid://bp88ryvsbjmfa" path="res://Arrow.tscn" id="2_arrow"]
+[ext_resource type="PackedScene" uid="uid://b7id8oocuw1r3" path="res://Assets/KingAssets/ArrowPiller.glb" id="3_htvg3"]
+[ext_resource type="PackedScene" uid="uid://ceg6adatf3rsl" path="res://Assets/KingAssets/ArrowThrow.glb" id="4_coqsy"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_jlq62"]
 radius = 8.0
@@ -11,16 +13,19 @@ script = ExtResource("1_arn3v")
 arrow_scene = ExtResource("2_arrow")
 
 [node name="CSGMesh3D" type="CSGMesh3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.88047)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="CSGMesh3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.80188, 0)
+visible = false
 size = Vector3(1, 1.80151, 1)
 
 [node name="Marker3D" type="Marker3D" parent="CSGMesh3D/CSGBox3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.11379, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0240198, -0.518726, 3.88772)
+visible = false
 
 [node name="Marker3D" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.72864, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00787324, 0.245308, -0.0413998)
 
 [node name="DetectionZone" type="Area3D" parent="."]
 
@@ -29,3 +34,9 @@ shape = SubResource("SphereShape3D_jlq62")
 
 [node name="FireTimer" type="Timer" parent="."]
 autostart = true
+
+[node name="ArrowPiller" parent="." instance=ExtResource("3_htvg3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.592015, -0.161085, -0.880909)
+
+[node name="ArrowThrow" parent="." instance=ExtResource("4_coqsy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.607148, -0.154352, -0.88271)

@@ -8,10 +8,13 @@
 script = ExtResource("1_4yie0")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+visible = false
 shape = SubResource("BoxShape3D_45n4m")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00872803, 0.358154, 0)
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.00872803, 0.00788575, 0)
+visible = false
 size = Vector3(0.982544, 1.71631, 1)
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="."]

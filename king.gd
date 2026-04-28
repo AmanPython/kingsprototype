@@ -5,8 +5,8 @@ extends CharacterBody3D
 @export var fire_rate: float = 2.0            # ← TWEAK: seconds between shots
 
 # ── Left / Right patrol ───────────────────────────────────────────────────────
-@export var lateral_speed: float = 2.0        # ← TWEAK: patrol movement speed
-@export var patrol_range: float = 4.0         # ← TWEAK: how far left/right from start position
+@export var lateral_speed: float = 0.3        # ← TWEAK: patrol movement speed
+@export var patrol_range: float = 0.5         # ← TWEAK: how far left/right from start position
 
 var _patrol_direction: float = 1.0            # 1 = moving right, -1 = moving left
 var _start_position: Vector3

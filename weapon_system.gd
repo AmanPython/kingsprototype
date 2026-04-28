@@ -1,6 +1,8 @@
 extends Node
 class_name WeaponSystem
 
+signal arrow_fired
+
 ## Preloaded automatically — no Inspector assignment needed.
 var arrow_scene: PackedScene = preload("res://Arrow.tscn")
 
@@ -80,6 +82,7 @@ func _fire_at(target: Node3D) -> void:
 		return
 	ArrowShooter.shoot(get_tree(), spawn_point, target, arrow_scene, "enemy")
 	print("[WeaponSystem] Fired at: ", target.name)
+	arrow_fired.emit()
 
 # ── Detection zone signals ────────────────────────────────────────────────────
 func _on_body_entered(body: Node3D) -> void:
