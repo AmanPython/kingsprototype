@@ -28,7 +28,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.12994, 0, -0.78408)
 size = Vector3(45.4603, 1, 32.1719)
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(0.328191, -0.466165, 0.821572, -0.034852, 0.863178, 0.503695, -0.943968, -0.193942, 0.267041, 3.60073, 1.51705, 2.21374)
+transform = Transform3D(0.328191, -0.466165, 0.821572, -0.034852, 0.863178, 0.503695, -0.943968, -0.193942, 0.267041, 3.36527, 1.51705, 2.03187)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Camera3D"]
 

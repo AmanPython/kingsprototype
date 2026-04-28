@@ -19,11 +19,14 @@ func _ready():
 func _physics_process(delta):
 	# Homing logic: if the target is still alive, steer toward it
 	if is_instance_valid(target):
-		# Aim at the enemy's chest (offset up slightly to hit the body, not the feet)
-		var aim_pos = target.global_position + Vector3(0, 0.786, 0)
-		var target_transform = global_transform.looking_at(aim_pos, Vector3.UP)
-		# Smoothly rotate toward the target each frame
-		global_transform = global_transform.interpolate_with(target_transform, 10.0 * delta)
+		# Aim at the enemy's center — offset is small because the scene is scaled to ~0.1–0.2
+		var aim_pos = target.global_position + Vector3(0, 0.08, 0)
+		# Build a look-at basis and slerp only the rotation, preserving the arrow's own scale
+		var look_basis := Basis.looking_at(aim_pos - global_position, Vector3.UP)
+		var current_scale := global_transform.basis.get_scale()
+		var current_rot := global_transform.basis.orthonormalized()
+		var new_rot := current_rot.slerp(look_basis, 20.0 * delta)
+		global_transform.basis = new_rot.scaled(current_scale)
 
 	# Always move forward along the arrow's local -Z axis
 	position += global_transform.basis.z * -speed * delta

@@ -8,6 +8,7 @@ radius = 0.0154297
 height = 0.481251
 
 [node name="Arrow" type="Area3D"]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
 script = ExtResource("1_a8t2u")
 
 [node name="Arrow_Mesh" parent="." instance=ExtResource("1_265pn")]

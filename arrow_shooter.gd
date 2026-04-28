@@ -21,11 +21,11 @@ static func shoot(
 	var arrow = arrow_scene.instantiate()
 	tree.current_scene.add_child(arrow)
 
-	# Start from the spawn point's position and rotation
-	arrow.global_transform = spawn_point.global_transform
+	# Place the arrow at the spawn point — only copy position so the arrow keeps its own scale
+	arrow.global_position = spawn_point.global_position
 
-	# Aim at the target's chest height for a clean initial direction
-	var aim_target = target.global_position + Vector3(0, 0.786, 0)
+	# Aim at the target's center — offset is small because the scene is scaled to ~0.1–0.2
+	var aim_target = target.global_position + Vector3(0, 0.08, 0)
 	arrow.look_at(aim_target, Vector3.UP)
 
 	# Tell the arrow who to home in on and what group it can damage
