@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=4 uid="uid://0rkx3a3mnkom"]
+[gd_scene load_steps=22 format=4 uid="uid://0rkx3a3mnkom"]
 
 [ext_resource type="Script" uid="uid://c5dvslsepq0bs" path="res://player.gd" id="1_xhfnw"]
 [ext_resource type="Script" uid="uid://btvifj5tag3v6" path="res://input_manager.gd" id="2_kne1u"]
@@ -2176,6 +2176,9 @@ _data = {
 &"Walking_001": SubResource("Animation_ywsj7")
 }
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_tdg3f"]
+radius = 1.311
+
 [node name="Player" type="CharacterBody3D" groups=["player"]]
 script = ExtResource("1_xhfnw")
 
@@ -2506,3 +2509,10 @@ skin = SubResource("Skin_5nhjd")
 libraries = {
 &"": SubResource("AnimationLibrary_augip")
 }
+
+[node name="MagnetZone" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MagnetZone"]
+shape = SubResource("SphereShape3D_tdg3f")
+
+[connection signal="area_entered" from="MagnetZone" to="." method="_on_magnet_zone_area_entered"]

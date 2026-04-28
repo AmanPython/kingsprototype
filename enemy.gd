@@ -3,6 +3,7 @@ extends CharacterBody3D
 @export var speed: float = 0.3 # ← TWEAK THIS: increase to make the enemy walk faster
 @export var max_health: int = 30
 @export var attack_range: float = 3.0 # distance to king at which the attack animation plays
+@export var coin_scene: PackedScene # Drag Coin.tscn here in the Inspector
 var current_health: int
 
 @onready var _anim_player: AnimationPlayer = $Enemy_Final_Animated/AnimationPlayer
@@ -46,5 +47,11 @@ func take_damage(amount: int):
 		die()
 
 func die():
-	# Optional: Spawn coins or death particles here
+	# Spawn coin at enemy's position before removing self
+	if coin_scene:
+		var coin = coin_scene.instantiate()
+		get_tree().current_scene.add_child(coin)
+		coin.global_position = global_position
+		# Hover 0.6 units above where the enemy was standing.
+		coin.floor_y_level = global_position.y + 0.3
 	queue_free() # Deletes the enemy

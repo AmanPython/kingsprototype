@@ -1,10 +1,18 @@
 extends Node3D
 
+var total_gold: int = 0
+
 @onready var camera: Camera3D = $Camera3D
 
 func _ready() -> void:
+	EventBus.gold_collected.connect(_on_gold_collected)
 	get_viewport().size_changed.connect(_on_viewport_size_changed)
 	_on_viewport_size_changed()
+
+func _on_gold_collected(amount: int) -> void:
+	total_gold += amount
+	print("[GameMechanics] Gold: ", total_gold)
+	# TODO: forward to HUD label once a UI node is added
 
 func _on_viewport_size_changed() -> void:
 	var size := get_viewport().get_visible_rect().size

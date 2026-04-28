@@ -72,7 +72,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.899988, -0.0924324, 2.3070
 curve = SubResource("Curve3D_wathj")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D2"]
-transform = Transform3D(0.0373553, 0, -0.999252, 0, 0.999996, 0, 0.999258, 0, 0.0373551, 0.833724, 0.657624, -0.00414983)
+transform = Transform3D(0.0373553, 0, -0.999252, 0, 0.999996, 0, 0.999258, 0, 0.0373551, 0.833724, 0.657624, -0.00414986)
 h_offset = 0.07
 loop = false
 

@@ -1,0 +1,38 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://db3k3g1w71ucs"
+path.s3tc="res://.godot/imported/Coin_texture_pbr_20250901_normal_4.png-aa5984e6b32314b4fe22e6e064ffa560.s3tc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "f8dfad83f200ae88c2aabcc0ff06a173"
+}
+
+[deps]
+
+source_file="res://Assets/KingAssets/Coin_texture_pbr_20250901_normal_4.png"
+dest_files=["res://.godot/imported/Coin_texture_pbr_20250901_normal_4.png-aa5984e6b32314b4fe22e6e064ffa560.s3tc.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=1
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=1
+roughness/src_normal="res://Assets/KingAssets/Coin_texture_pbr_20250901_normal_4.png"
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0

@@ -65,3 +65,8 @@ func _physics_process(delta: float) -> void:
 func take_damage(amount: int) -> void:
 	print("[King] Took damage: ", amount)
 	# Optional: reduce health, trigger animation, game-over logic here
+
+# Triggered when a coin enters the MagnetZone pickup radius
+func _on_magnet_zone_area_entered(area: Area3D) -> void:
+	if area.is_in_group("coin"):
+		area.player_target = self
