@@ -1176,8 +1176,7 @@ _data = {
 script = ExtResource("1_tt7e2")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.786038, 0)
-visible = false
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0.153707, 0)
 shape = SubResource("CapsuleShape3D_gqquq")
 
 [node name="CSGMesh3D" type="CSGMesh3D" parent="."]

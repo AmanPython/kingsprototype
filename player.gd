@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 # ── Movement ──────────────────────────────────────────────────────────────────
-@export var speed: float = 1.5               # ← TWEAK: king movement speed
+@export var speed: float = 0.5               # ← TWEAK: king movement speed
 
 # ── Modular sub-systems ───────────────────────────────────────────────────────
 # After adding InputManager and WeaponSystem nodes as children of this node
