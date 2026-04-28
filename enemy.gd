@@ -32,19 +32,16 @@ func _physics_process(delta):
 	velocity.z = 0.0
 	move_and_slide()
 
-	# ── Check king proximity ───────────────────────────────────────────────────
+	# ── Move along Path3D & decide when to attack ─────────────────────────────
 	var in_attack_range := false
-	var players := get_tree().get_nodes_in_group("player")
-	if not players.is_empty():
-		var king := players[0] as Node3D
-		if king and global_position.distance_to(king.global_position) <= attack_range:
-			in_attack_range = true
-
-	# ── Move along Path3D only while outside attack range ─────────────────────
-	if not in_attack_range:
-		var parent = get_parent()
-		if parent is PathFollow3D:
+	var parent = get_parent()
+	if parent is PathFollow3D:
+		if parent.progress_ratio < 1.0:
+			# Still on the way — keep walking
 			parent.progress += speed * delta
+		else:
+			# Reached the end of the path — attack the king
+			in_attack_range = true
 
 	# ── Animation ─────────────────────────────────────────────────────────────
 	if in_attack_range:
