@@ -1,13 +1,15 @@
 extends Node
 class_name WeaponSystem
 
-signal arrow_fired
+## Emitted when an arrow is fired. fire_dir is the flat (XZ) world-space direction
+## toward the target, normalized.
+signal arrow_fired(fire_dir: Vector3)
 
 ## Preloaded automatically — no Inspector assignment needed.
 var arrow_scene: PackedScene = preload("res://Arrow.tscn")
 
 ## Seconds between each auto-fired arrow.
-@export var fire_rate: float = 2.0
+@export var fire_rate: float = 1.0
 
 ## The Area3D used for enemy detection.
 ## In the Inspector, drag the Player's existing Area3D node here.
@@ -55,9 +57,10 @@ func _process(delta: float) -> void:
 ## Firing is only active while the player is standing still (Archero-style).
 func set_firing_enabled(enabled: bool) -> void:
 	_firing_enabled = enabled
-	# Reset the cooldown when movement stops so the first shot fires promptly
-	if not enabled:
-		_fire_timer = 0.0
+	# When the player stops moving, set timer to fire_rate so the next
+	# _process tick immediately fires (Archero-style: shoot the moment you stop).
+	if enabled:
+		_fire_timer = fire_rate
 
 # ── Internal helpers ──────────────────────────────────────────────────────────
 func _get_closest_enemy() -> Node3D:
@@ -82,7 +85,14 @@ func _fire_at(target: Node3D) -> void:
 		return
 	ArrowShooter.shoot(get_tree(), spawn_point, target, arrow_scene, "enemy")
 	print("[WeaponSystem] Fired at: ", target.name)
-	arrow_fired.emit()
+	var player := get_parent() as Node3D
+	var fire_dir := Vector3.ZERO
+	if player != null:
+		fire_dir = target.global_position - player.global_position
+		fire_dir.y = 0.0
+		if fire_dir.length_squared() > 0.0:
+			fire_dir = fire_dir.normalized()
+	arrow_fired.emit(fire_dir)
 
 # ── Detection zone signals ────────────────────────────────────────────────────
 func _on_body_entered(body: Node3D) -> void:

@@ -10,6 +10,7 @@ var _active_anim: String = ""
 @onready var _anim_player: AnimationPlayer = $Enemy_Final_Animated/AnimationPlayer
 
 func _ready():
+	add_to_group("enemy")
 	current_health = max_health
 	$Enemy_Final_Animated.rotation.y = PI  # Model faces +Z; flip so it faces movement direction
 	_anim_player.animation_finished.connect(_on_animation_finished)
@@ -73,4 +74,5 @@ func die():
 		coin.global_position = global_position
 		# Hover 0.6 units above where the enemy was standing.
 		coin.floor_y_level = global_position.y + 0.3
+	EventBus.enemy_died.emit()
 	queue_free() # Deletes the enemy
