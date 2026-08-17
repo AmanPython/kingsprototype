@@ -445,8 +445,41 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_env1"]
+sky_top_color = Color(0.384, 0.643, 0.902, 1)
+sky_horizon_color = Color(0.686, 0.784, 0.902, 1)
+ground_bottom_color = Color(0.2, 0.169, 0.133, 1)
+ground_horizon_color = Color(0.686, 0.784, 0.902, 1)
+
+[sub_resource type="Sky" id="Sky_env1"]
+sky_material = SubResource("ProceduralSkyMaterial_env1")
+
+[sub_resource type="Environment" id="Environment_env1"]
+background_mode = 2
+sky = SubResource("Sky_env1")
+tonemap_mode = 2
+tonemap_exposure = 1.0
+tonemap_white = 1.0
+ssao_enabled = true
+ssil_enabled = true
+glow_enabled = true
+glow_intensity = 0.8
+glow_strength = 1.0
+glow_bloom = 0.15
+glow_blend_mode = 0
+
 [node name="Node3D2" type="Node3D"]
 script = ExtResource("1_inmqw")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_env1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 0, 10, 0)
+light_color = Color(1, 0.95, 0.88, 1)
+light_energy = 1.5
+shadow_enabled = true
+shadow_blur = 1.5
 
 [node name="CSGMesh3D" type="CSGMesh3D" parent="."]
 use_collision = true
@@ -459,8 +492,6 @@ size = Vector3(45.4603, 1, 32.1719)
 transform = Transform3D(0.707107, -0.355689, 0.611135, 0, 0.864275, 0.50302, -0.707107, -0.355689, 0.611135, 2.41295, 2.25964, 2.41658)
 projection = 1
 size = 3.0
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Camera3D"]
 
 [node name="CharacterBody3D" parent="." instance=ExtResource("3_3dkey")]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0.970527, 0.729087, 0.854189)
